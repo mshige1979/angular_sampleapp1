@@ -36,6 +36,8 @@ Angular 20を使用したモダンなTODO管理アプリケーションです。
 - **スタイル**: SCSS
 - **状態管理**: Angular Signals
 - **アーキテクチャ**: Standalone Components
+- **コンテナ**: Docker & Docker Compose
+- **Webサーバー**: Nginx (本番環境)
 
 ## 開発環境のセットアップ
 
@@ -43,13 +45,14 @@ Angular 20を使用したモダンなTODO管理アプリケーションです。
 
 - Node.js 20.19以上または22.12以上
 - npm
+- **または** Docker & Docker Compose
 
-### インストールと実行
+### 方法1: ローカル環境での開発
 
 1. リポジトリをクローン
 ```bash
-git clone <repository-url>
-cd app01
+git clone https://github.com/mshige1979/angular_sampleapp1.git
+cd angular_sampleapp1
 ```
 
 2. 依存関係をインストール
@@ -63,6 +66,56 @@ npm start
 ```
 
 4. ブラウザで `http://localhost:4200` を開く
+
+### 方法2: Docker Composeを使用した開発
+
+#### 開発環境での実行
+```bash
+# リポジトリをクローン
+git clone https://github.com/mshige1979/angular_sampleapp1.git
+cd angular_sampleapp1
+
+# 開発環境でアプリを起動
+docker-compose -f docker-compose.dev.yml up --build
+
+# または、プロファイルを使用
+docker-compose --profile dev up --build
+```
+
+アプリは `http://localhost:4200` で利用できます。
+
+#### 本番環境での実行
+```bash
+# 本番ビルドでアプリを起動
+docker-compose -f docker-compose.prod.yml up --build
+
+# または、プロファイルを使用
+docker-compose --profile prod up --build
+```
+
+アプリは `http://localhost` で利用できます。
+
+#### テスト実行
+```bash
+# テストを実行
+docker-compose --profile test up --build
+```
+
+#### Docker Composeコマンド一覧
+```bash
+# 開発環境
+docker-compose -f docker-compose.dev.yml up -d    # バックグラウンドで起動
+docker-compose -f docker-compose.dev.yml down     # 停止・削除
+docker-compose -f docker-compose.dev.yml logs     # ログを表示
+
+# 本番環境
+docker-compose -f docker-compose.prod.yml up -d
+docker-compose -f docker-compose.prod.yml down
+docker-compose -f docker-compose.prod.yml logs
+
+# イメージの再ビルド
+docker-compose -f docker-compose.dev.yml up --build
+```
 
 ## 利用可能なスクリプト
 

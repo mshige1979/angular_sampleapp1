@@ -1,0 +1,39 @@
+# Node.js
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Angular
+dist
+.angular
+
+# IDE
+.vscode
+.idea
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+
+# Docker
+Dockerfile*
+docker-compose*
+
+# Logs
+logs
+*.log
+
+# Coverage
+coverage
+
+# Temporary files
+*.tmp
+*.temp
+
+# Environment files
+.env*

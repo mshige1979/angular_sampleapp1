@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # 開発環境
+  app-dev:
+    build:
+      context: .
+      target: development
+    container_name: angular-todo-dev
+    ports:
+      - "4200:4200"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+    command: npm start -- --host 0.0.0.0
+    profiles:
+      - dev
+
+  # 本番環境
+  app-prod:
+    build:
+      context: .
+      target: production
+    container_name: angular-todo-prod
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    profiles:
+      - prod
+
+  # 開発環境での統合テスト用（オプション）
+  app-test:
+    build:
+      context: .
+      target: development
+    container_name: angular-todo-test
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=test
+    command: npm test -- --watch=false --browsers=ChromeHeadless
+    profiles:
+      - test
