@@ -1,59 +1,93 @@
-# App01
+# TODO管理アプリ
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.1.
+Angular 20を使用したモダンなTODO管理アプリケーションです。
 
-## Development server
+## 特徴
 
-To start a local development server, run:
+- 🚀 Angular 20の最新機能を使用
+- 📱 レスポンシブデザイン
+- ✨ モダンなUI/UX
+- 🔄 Signals APIによるリアクティブな状態管理
+- 📝 CRUD操作（作成・読み取り・更新・削除）
 
+## 機能
+
+- **TODOの管理**
+  - 新しいTODOの追加
+  - TODOの完了/未完了切り替え
+  - TODOの編集（ダブルクリックまたは編集ボタン）
+  - TODOの削除
+
+- **フィルタリング**
+  - すべてのTODO表示
+  - 未完了のTODOのみ表示
+  - 完了済みのTODOのみ表示
+
+- **統計表示**
+  - 全体のTODO数
+  - 未完了のTODO数
+  - 完了済みのTODO数
+  - 完了済みTODOの一括削除
+
+## 技術スタック
+
+- **フレームワーク**: Angular 20
+- **言語**: TypeScript
+- **スタイル**: SCSS
+- **状態管理**: Angular Signals
+- **アーキテクチャ**: Standalone Components
+
+## 開発環境のセットアップ
+
+### 前提条件
+
+- Node.js 20.19以上または22.12以上
+- npm
+
+### インストールと実行
+
+1. リポジトリをクローン
 ```bash
-ng serve
+git clone <repository-url>
+cd app01
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+2. 依存関係をインストール
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
+3. 開発サーバーを起動
 ```bash
-ng generate --help
+npm start
 ```
 
-## Building
+4. ブラウザで `http://localhost:4200` を開く
 
-To build the project run:
+## 利用可能なスクリプト
 
-```bash
-ng build
+- `npm start` - 開発サーバーを起動
+- `npm run build` - プロダクションビルドを作成
+- `npm test` - テストを実行
+- `npm run watch` - ファイル変更を監視してビルド
+
+## プロジェクト構成
+
+```
+src/app/
+├── components/          # UIコンポーネント
+│   ├── todo-form.component.ts
+│   ├── todo-item.component.ts
+│   ├── todo-list.component.ts
+│   └── todo-stats.component.ts
+├── models/             # データモデル
+│   └── todo.model.ts
+├── services/           # ビジネスロジック
+│   └── todo.service.ts
+├── app.component.*     # メインアプリコンポーネント
+└── app.config.ts       # アプリ設定
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## ライセンス
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+MIT License
